@@ -19,6 +19,13 @@ private struct Options {
     let output: URL
 }
 
+// Keep generated attribution on the canonical government notice when an
+// upstream data file contains an obsolete or mistyped source URL.
+private let officialNoticeCorrections = [
+    "https://www.gov.cn/zhengce/zhengceku/202611/content_7085102.htm":
+        "https://www.gov.cn/zhengce/content/202611/content_7085101.htm"
+]
+
 private enum UpdateError: LocalizedError {
     case message(String)
 
@@ -196,7 +203,10 @@ private func generatedSource(documents: [HolidayDocument], years: [Int]) throws 
     let firstYear = years.first!
     let lastYear = years.last!
     let notices = documents.sorted(by: { $0.year < $1.year }).flatMap { document in
-        document.papers.map { "// \(document.year): \($0)" }
+        document.papers.map {
+            let source = officialNoticeCorrections[$0] ?? $0
+            return "// \(document.year): \(source)"
+        }
     }.joined(separator: "\n")
 
     return """

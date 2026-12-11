@@ -130,14 +130,19 @@ struct ScheduleTests {
         )
     }
 
-    @Test func chinaWorkdayCalendarRecognizesOfficialSchedulesFrom2024Through2026() {
+    @Test func chinaWorkdayCalendarRecognizesOfficialSchedulesFrom2024Through2027() {
         let adjustedWorkdays = [
             chinaDate(2024, 2, 4),
             chinaDate(2024, 5, 11),
             chinaDate(2025, 1, 26),
             chinaDate(2025, 10, 11),
             chinaDate(2026, 1, 4),
-            chinaDate(2026, 10, 10)
+            chinaDate(2026, 10, 10),
+            chinaDate(2027, 1, 31),
+            chinaDate(2027, 2, 14),
+            chinaDate(2027, 5, 8),
+            chinaDate(2027, 9, 26),
+            chinaDate(2027, 10, 9)
         ]
         for day in adjustedWorkdays {
             #expect(ChinaWorkdayCalendar.kind(for: day, calendar: chinaCalendar) == .adjustedWorkday)
@@ -149,7 +154,12 @@ struct ScheduleTests {
             chinaDate(2025, 1, 28),
             chinaDate(2025, 10, 8),
             chinaDate(2026, 2, 23),
-            chinaDate(2026, 9, 25)
+            chinaDate(2026, 9, 25),
+            chinaDate(2027, 2, 5),
+            chinaDate(2027, 2, 13),
+            chinaDate(2027, 6, 9),
+            chinaDate(2027, 9, 15),
+            chinaDate(2027, 10, 7)
         ]
         for day in holidays {
             #expect(ChinaWorkdayCalendar.kind(for: day, calendar: chinaCalendar) == .publicHoliday)
@@ -157,8 +167,10 @@ struct ScheduleTests {
 
         #expect(ChinaWorkdayCalendar.kind(for: chinaDate(2026, 9, 23), calendar: chinaCalendar) == .regularWorkday)
         #expect(ChinaWorkdayCalendar.kind(for: chinaDate(2026, 9, 19), calendar: chinaCalendar) == .weekend)
-        #expect(ChinaWorkdayCalendar.kind(for: chinaDate(2027, 1, 4), calendar: chinaCalendar) == .unsupportedWeekday(year: 2027))
-        #expect(ChinaWorkdayCalendar.kind(for: chinaDate(2027, 1, 3), calendar: chinaCalendar) == .unsupportedWeekend(year: 2027))
+        #expect(ChinaWorkdayCalendar.kind(for: chinaDate(2027, 1, 4), calendar: chinaCalendar) == .regularWorkday)
+        #expect(ChinaWorkdayCalendar.kind(for: chinaDate(2027, 1, 10), calendar: chinaCalendar) == .weekend)
+        #expect(ChinaWorkdayCalendar.kind(for: chinaDate(2028, 1, 3), calendar: chinaCalendar) == .unsupportedWeekday(year: 2028))
+        #expect(ChinaWorkdayCalendar.kind(for: chinaDate(2028, 1, 2), calendar: chinaCalendar) == .unsupportedWeekend(year: 2028))
     }
 
     @Test func overnightScheduleUsesTheDateOnWhichTheShiftStarted() {
